@@ -233,7 +233,10 @@ export function configToSettings(config: Config): Map<string, string> {
   if (config.feishuAppId) m.set("bridge_feishu_app_id", config.feishuAppId);
   if (config.feishuAppSecret)
     m.set("bridge_feishu_app_secret", config.feishuAppSecret);
-  if (config.feishuDomain) m.set("bridge_feishu_domain", config.feishuDomain);
+  if (config.feishuDomain) {
+    const domain = config.feishuDomain.replace(/\/$/, "");
+    m.set("bridge_feishu_domain", domain === "https://open.larksuite.com" ? "lark" : domain === "https://open.feishu.cn" ? "feishu" : domain);
+  }
   if (config.feishuAllowedUsers)
     m.set("bridge_feishu_allowed_users", config.feishuAllowedUsers.join(","));
 

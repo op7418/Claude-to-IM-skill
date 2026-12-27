@@ -286,7 +286,7 @@ fi
 
 # --- config.env permissions ---
 if [ -f "$CONFIG_FILE" ]; then
-  PERMS=$(stat -f "%Lp" "$CONFIG_FILE" 2>/dev/null || stat -c "%a" "$CONFIG_FILE" 2>/dev/null || echo "unknown")
+  PERMS=$(stat -c "%a" "$CONFIG_FILE" 2>/dev/null || stat -f "%Lp" "$CONFIG_FILE" 2>/dev/null || echo "unknown")
   if [ "$PERMS" = "600" ]; then
     check "config.env permissions are 600" 0
   else
@@ -318,7 +318,11 @@ if [ -f "$CONFIG_FILE" ]; then
     FS_APP_ID=$(get_config CTI_FEISHU_APP_ID)
     FS_SECRET=$(get_config CTI_FEISHU_APP_SECRET)
     FS_DOMAIN=$(get_config CTI_FEISHU_DOMAIN)
-    FS_DOMAIN="${FS_DOMAIN:-https://open.feishu.cn}"
+    case "$FS_DOMAIN" in
+      lark) FS_DOMAIN="https://open.larksuite.com" ;;
+      feishu|"") FS_DOMAIN="https://open.feishu.cn" ;;
+      *) FS_DOMAIN="${FS_DOMAIN%/}" ;;
+    esac
     if [ -n "$FS_APP_ID" ] && [ -n "$FS_SECRET" ]; then
       FEISHU_RESULT=$(curl -s --max-time 5 -X POST "${FS_DOMAIN}/open-apis/auth/v3/tenant_access_token/internal" \
         -H "Content-Type: application/json" \
