@@ -89,6 +89,16 @@ describe('configToSettings', () => {
     assert.equal(m.get('bridge_feishu_allowed_users'), 'fu1');
   });
 
+  it('maps documented Lark and Feishu URLs to adapter domains', () => {
+    for (const [feishuDomain, expected] of [
+      ['https://open.larksuite.com', 'lark'],
+      ['https://open.feishu.cn/', 'feishu'],
+      ['lark', 'lark'],
+    ]) {
+      assert.equal(configToSettings({ ...base, feishuDomain }).get('bridge_feishu_domain'), expected);
+    }
+  });
+
   it('sets bridge_qq_enabled based on enabledChannels', () => {
     const m = configToSettings({ ...base, enabledChannels: ['qq'] });
     assert.equal(m.get('bridge_qq_enabled'), 'true');
