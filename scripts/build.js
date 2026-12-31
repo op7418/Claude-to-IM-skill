@@ -20,7 +20,9 @@ await esbuild.build({
     'stream', 'events', 'url', 'util', 'child_process', 'worker_threads',
     'node:*',
   ],
-  banner: { js: "import { createRequire } from 'module'; const require = createRequire(import.meta.url);" },
+  banner: {
+    js: "import { createRequire } from 'module'; import { fileURLToPath as __ctiFileURLToPath } from 'url'; import { dirname as __ctiDirname } from 'path'; const require = createRequire(import.meta.url); const __filename = __ctiFileURLToPath(import.meta.url); const __dirname = __ctiDirname(__filename);",
+  },
 });
 
 console.log('Built dist/daemon.mjs');
